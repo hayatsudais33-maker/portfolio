@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="admin-hdr"><h1 class="admin-ttl">Dashboard</h1><a href="{{ url_for('admin.new_project') }}" class="btn-g" style="cursor:pointer">+ New Project</a></div>
+<div class="astats">
+  <div class="astat"><div class="astat-n">{{ stats.projects }}</div><div class="astat-l">Projects</div></div>
+  <div class="astat"><div class="astat-n">{{ stats.posts }}</div><div class="astat-l">Blog Posts</div></div>
+  <div class="astat"><div class="astat-n">{{ stats.testimonials }}</div><div class="astat-l">Testimonials</div></div>
+  <div class="astat"><div class="astat-n" style="color:#ff8888">{{ stats.unread_contacts }}</div><div class="astat-l">Unread Messages</div></div>
+</div>
+<h2 style="font-size:.9rem;font-weight:700;color:var(--t2);margin-bottom:1rem;font-family:var(--mono)">// Recent Submissions</h2>
+<div style="background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden">
+<table class="atable"><thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Date</th><th>Status</th></tr></thead>
+<tbody>
+{% for c in recent_contacts %}
+<tr><td><strong>{{ c.name }}</strong></td><td style="color:var(--t2)">{{ c.email }}</td><td>{{ c.service or '–' }}</td><td style="color:var(--t3);font-family:var(--mono);font-size:.75rem">{{ c.created_at.strftime('%b %d') }}</td><td><span class="bdg {{ 'bdg-ok' if c.read else 'bdg-w' }}">{{ 'Read' if c.read else 'Unread' }}</span></td></tr>
+{% else %}<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--t3)">No submissions yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

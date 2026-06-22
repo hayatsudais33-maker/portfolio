@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — Tech Garden{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-top">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Tech Garden">
+      <h1>Admin Panel</h1>
+      <p>// Tech Garden · IT & Coding Services</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="ffb err" style="display:block;margin-bottom:1rem">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <form method="POST" style="display:flex;flex-direction:column;gap:.9rem">
+      {{ form.hidden_tag() }}
+      <div class="fg"><label>Username</label>{{ form.username(placeholder='admin', autocomplete='username') }}</div>
+      <div class="fg"><label>Password</label>{{ form.password(placeholder='••••••••', autocomplete='current-password') }}</div>
+      <button type="submit" class="btn-g" style="cursor:pointer;justify-content:center;margin-top:.25rem">Sign In →</button>
+    </form>
+    <p style="text-align:center;margin-top:1.5rem;font-size:.72rem;font-family:var(--mono)"><a href="{{ url_for('main.index') }}" style="color:var(--t2)">← Back to site</a></p>
+  </div>
+</div>
+{% endblock %}

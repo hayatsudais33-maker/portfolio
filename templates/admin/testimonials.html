@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block title %}Testimonials{% endblock %}
+{% block content %}
+<div class="admin-hdr"><h1 class="admin-ttl">Testimonials</h1><a href="{{ url_for('admin.new_testimonial') }}" class="btn-g" style="cursor:pointer">+ Add</a></div>
+<div style="background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden">
+<table class="atable"><thead><tr><th>Name</th><th>Company</th><th>Rating</th><th>Featured</th><th>Actions</th></tr></thead>
+<tbody>
+{% for t in testimonials %}
+<tr><td><strong>{{ t.name }}</strong><br><small style="color:var(--t3);font-family:var(--mono)">{{ t.role }}</small></td><td style="color:var(--t2)">{{ t.company or '–' }}</td><td style="color:var(--g)">{{ '★' * t.rating }}</td><td style="color:var(--g)">{{ '✓' if t.featured else '–' }}</td>
+<td style="display:flex;gap:.4rem"><a href="{{ url_for('admin.edit_testimonial', id=t.id) }}" class="abtn abtn-e">Edit</a><button class="abtn abtn-d" data-del="{{ url_for('admin.delete_testimonial', id=t.id) }}">Delete</button></td></tr>
+{% else %}<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--t3)">No testimonials yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

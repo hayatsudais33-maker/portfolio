@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-hdr"><h1 class="admin-ttl">{{ title }}</h1><a href="{{ url_for('admin.blog') }}" class="btn-o" style="cursor:pointer">← Back</a></div>
+<form method="POST" class="aform">
+  {{ form.hidden_tag() }}
+  <div class="fg">{{ form.title.label }}{{ form.title() }}</div>
+  <div class="fg">{{ form.excerpt.label }}{{ form.excerpt(rows=2) }}</div>
+  <div class="fg">{{ form.content.label }}{{ form.content(rows=14, placeholder='HTML content…') }}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg">{{ form.category.label }}{{ form.category() }}</div>
+    <div class="fg">{{ form.tags.label }}{{ form.tags(placeholder='flask, python, api') }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg">{{ form.image_url.label }}{{ form.image_url() }}</div>
+    <div class="fg">{{ form.read_time.label }}{{ form.read_time() }}</div>
+  </div>
+  <div class="fg cbox">{{ form.published() }}{{ form.published.label }}</div>
+  <button type="submit" class="btn-g" style="cursor:pointer;margin-top:.5rem">Save Post</button>
+</form>
+{% endblock %}

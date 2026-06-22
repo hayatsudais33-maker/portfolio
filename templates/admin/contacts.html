@@ -1,0 +1,87 @@
+{% extends "admin/base.html" %}
+{% block title %}Contact Submissions{% endblock %}
+{% block content %}
+<div class="admin-hdr">
+  <h1 class="admin-ttl">📧 Contact Submissions</h1>
+  <span style="font-size:.8rem;color:var(--t2);font-family:var(--mono)">{{ contacts|length }} total</span>
+</div>
+
+{% if contacts %}
+<div style="display:flex;flex-direction:column;gap:1rem">
+  {% for c in contacts %}
+  <div style="background:var(--s1);border:1px solid {{ 'rgba(0,255,136,.2)' if not c.read else 'var(--b1)' }};border-radius:var(--r2);padding:1.5rem;position:relative">
+    {% if not c.read %}
+    <span style="position:absolute;top:1.25rem;right:1.25rem;background:var(--g);color:var(--bg);font-size:.6rem;font-weight:800;padding:.18rem .55rem;border-radius:4px;font-family:var(--mono);letter-spacing:.08em">NEW</span>
+    {% endif %}
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div>
+        <div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);margin-bottom:.25rem">Client Name</div>
+        <div style="font-size:.9rem;font-weight:700">{{ c.name }}</div>
+      </div>
+      <div>
+        <div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);margin-bottom:.25rem">Email</div>
+        <a href="mailto:{{ c.email }}" style="font-size:.82rem;color:var(--g);font-family:var(--mono)">{{ c.email }}</a>
+      </div>
+      <div>
+        <div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);margin-bottom:.25rem">Service Requested</div>
+        <div style="font-size:.82rem;font-weight:600;color:var(--t1)">{{ c.service or '—' }}</div>
+      </div>
+      <div>
+        <div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);margin-bottom:.25rem">Budget</div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--g)">{{ c.budget or '—' }}</div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg3);border:1px solid var(--b1);border-radius:var(--r1);padding:1rem;margin-bottom:1rem">
+      <div style="font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);margin-bottom:.5rem">Project Details</div>
+      <p style="font-size:.84rem;color:var(--t1);line-height:1.7;white-space:pre-wrap">{{ c.message }}</p>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+      <div style="font-size:.68rem;color:var(--t3);font-family:var(--mono)">
+        Received: {{ c.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+        · <span id="bdg-{{ c.id }}" style="color:{{ 'var(--g)' if c.read else '#ffd700' }}">{{ '✓ Read' if c.read else '● Unread' }}</span>
+      </div>
+      <div style="display:flex;gap:.5rem">
+        <a href="mailto:{{ c.email }}" class="abtn abtn-e" style="text-decoration:none">Reply via Email</a>
+        <a href="https://wa.me/{{ c.email }}" class="abtn" style="background:rgba(0,255,136,.07);color:var(--g);border:1px solid rgba(0,255,136,.18);border-radius:5px;padding:.26rem .65rem;font-size:.68rem;font-weight:700;font-family:var(--mono)">+92 370 6196542</a>
+        {% if not c.read %}
+        <button class="abtn abtn-e" data-read="{{ url_for('admin.mark_read', id=c.id) }}" id="rbtn-{{ c.id }}">Mark Read</button>
+        {% endif %}
+        <button class="abtn abtn-d" data-del="{{ url_for('admin.delete_contact', id=c.id) }}">Delete</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div style="background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:4rem;text-align:center;color:var(--t3);font-family:var(--mono)">
+  // No contact submissions yet. Share your portfolio link to start getting clients!
+</div>
+{% endif %}
+
+<script>
+const csrf = document.querySelector('meta[name=csrf-token]').content;
+document.querySelectorAll('[data-read]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const res = await fetch(btn.dataset.read, {method:'POST', headers:{'X-CSRFToken':csrf}});
+    if (res.ok) {
+      const id = btn.dataset.read.match(/\/(\d+)\//)?.[1];
+      if (id) {
+        const bdg = document.getElementById('bdg-'+id);
+        if (bdg) { bdg.textContent = '✓ Read'; bdg.style.color = 'var(--g)'; }
+      }
+      btn.remove();
+    }
+  });
+});
+document.querySelectorAll('[data-del]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    if (!confirm('Delete this message permanently?')) return;
+    const res = await fetch(btn.dataset.del, {method:'POST', headers:{'X-CSRFToken':csrf}});
+    if (res.ok) btn.closest('div[style]').remove();
+  });
+});
+</script>
+{% endblock %}

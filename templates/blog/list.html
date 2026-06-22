@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Blog — Sudais Hayat{% endblock %}
+{% block content %}
+<div class="blog-hero">
+  <div class="con">
+    <div class="sec-eyebrow">Blog</div>
+    <h1 class="sec-title">Technical <span class="hg">Writing</span></h1>
+    <p class="sec-sub" style="margin-bottom:1.5rem">Insights on web development, ML, and building scalable systems.</p>
+    <form method="GET" style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <input type="text" name="q" value="{{ q or '' }}" placeholder="// search articles" class="port-search" style="width:240px">
+      <select name="category" onchange="this.form.submit()" class="port-search" style="width:auto">
+        <option value="">All Categories</option>
+        <option value="technology" {{ 'selected' if category=='technology' }}>Technology</option>
+        <option value="machine-learning" {{ 'selected' if category=='machine-learning' }}>Machine Learning</option>
+        <option value="web-development" {{ 'selected' if category=='web-development' }}>Web Development</option>
+        <option value="tutorials" {{ 'selected' if category=='tutorials' }}>Tutorials</option>
+        <option value="business" {{ 'selected' if category=='business' }}>Business</option>
+      </select>
+    </form>
+  </div>
+</div>
+<div class="blog-wrap">
+  <div class="blog-list">
+    {% for post in posts.items %}
+    <a href="{{ url_for('blog.detail', slug=post.slug) }}" class="bcard">
+      {% if post.image_url %}<div class="bcard-img"><img src="{{ post.image_url }}" alt="{{ post.title }}" loading="lazy"></div>{% endif %}
+      <div class="bcard-body">
+        <div class="bcard-cat">{{ post.category.replace('-',' ') }}</div>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <div class="bcard-meta"><span>{{ post.created_at.strftime('%b %d, %Y') }}</span><span>{{ post.read_time }} min</span><span>{{ post.views }} views</span></div>
+      </div>
+    </a>
+    {% else %}
+    <div style="padding:4rem;text-align:center;color:var(--t3);font-family:var(--mono)">// No articles found{% if q %} for "{{ q }}"{% endif %}</div>
+    {% endfor %}
+  </div>
+  {% if posts.pages > 1 %}
+  <div style="display:flex;justify-content:center;gap:.4rem;margin-top:3rem">
+    {% for p in posts.iter_pages() %}
+      {% if p %}<a href="{{ url_for('blog.list', page=p, category=category, q=q) }}" style="padding:.4rem .9rem;border-radius:8px;border:1px solid var(--b1);background:{{ 'var(--g)' if p==posts.page else 'var(--s1)' }};color:{{ 'var(--bg)' if p==posts.page else 'var(--t1)' }};font-size:.78rem;font-family:var(--mono)">{{ p }}</a>
+      {% else %}<span style="padding:.4rem;color:var(--t3)">…</span>{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

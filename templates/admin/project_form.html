@@ -1,0 +1,27 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="admin-hdr"><h1 class="admin-ttl">{{ title }}</h1><a href="{{ url_for('admin.projects') }}" class="btn-o" style="cursor:pointer">← Back</a></div>
+<form method="POST" class="aform">
+  {{ form.hidden_tag() }}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg">{{ form.title.label }}{{ form.title() }}</div>
+    <div class="fg">{{ form.category.label }}{{ form.category() }}</div>
+  </div>
+  <div class="fg">{{ form.description.label }}{{ form.description(rows=3) }}</div>
+  <div class="fg">{{ form.long_description.label }}{{ form.long_description(rows=5) }}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg">{{ form.technologies.label }}{{ form.technologies(placeholder='Python, Flask, React') }}</div>
+    <div class="fg">{{ form.image_url.label }}{{ form.image_url(placeholder='https://...') }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg">{{ form.live_url.label }}{{ form.live_url() }}</div>
+    <div class="fg">{{ form.github_url.label }}{{ form.github_url() }}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div class="fg cbox">{{ form.featured() }}{{ form.featured.label }}</div>
+    <div class="fg">{{ form.order.label }}{{ form.order() }}</div>
+  </div>
+  <button type="submit" class="btn-g" style="cursor:pointer;margin-top:.5rem">Save Project</button>
+</form>
+{% endblock %}

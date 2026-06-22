@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block title %}Blog Posts{% endblock %}
+{% block content %}
+<div class="admin-hdr"><h1 class="admin-ttl">Blog Posts</h1><a href="{{ url_for('admin.new_post') }}" class="btn-g" style="cursor:pointer">+ New Post</a></div>
+<div style="background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden">
+<table class="atable"><thead><tr><th>Title</th><th>Category</th><th>Views</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for p in posts %}
+<tr><td><strong>{{ p.title[:55] }}{% if p.title|length > 55 %}…{% endif %}</strong></td><td style="color:var(--t2);font-family:var(--mono);font-size:.75rem">{{ p.category }}</td><td style="font-family:var(--mono);font-size:.78rem">{{ p.views }}</td><td><span class="bdg {{ 'bdg-ok' if p.published else 'bdg-w' }}">{{ 'Live' if p.published else 'Draft' }}</span></td>
+<td style="display:flex;gap:.4rem"><a href="{{ url_for('admin.edit_post', id=p.id) }}" class="abtn abtn-e">Edit</a><button class="abtn abtn-d" data-del="{{ url_for('admin.delete_post', id=p.id) }}">Delete</button></td></tr>
+{% else %}<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--t3)">No posts yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}
